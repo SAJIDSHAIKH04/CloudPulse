@@ -1,8 +1,4 @@
-\# CloudPulse – Cloud Infrastructure Monitoring Platform
-
-
-
-\*\*A full-stack website monitoring and incident management platform built with FastAPI, React, MySQL, and AWS.\*\*
+A full-stack website monitoring and incident management platform built with FastAPI, React, MySQL, and AWS.
 
 
 
@@ -12,69 +8,37 @@ CloudPulse is a cloud-oriented monitoring application that helps users track web
 
 The platform combines a Python-based backend, a React frontend, and a MySQL database hosted on Amazon RDS. It also implements security controls to prevent unsafe monitoring requests, including Server-Side Request Forgery (SSRF) protection.
 
-
-
-\---
-
-
-
-\## Project Overview
-
-
-
 CloudPulse provides a centralized interface for monitoring multiple website endpoints.
 
 
 
 Users can configure monitoring targets, execute availability checks, view response information, and track incidents when monitored services become unavailable.
 
+\- Website Availability Monitoring: Checks whether configured websites are reachable.
 
+\- HTTP Status Tracking: Records HTTP response status codes.
 
-\### Key Features
+\- Response Time Measurement: Measures the time taken by monitored endpoints to respond.
 
+\- Automated Monitoring: Performs recurring checks through a scheduler.
 
+\- Incident Detection: Identifies monitoring failures and creates incident records.
 
-\- \*\*Website Availability Monitoring:\*\* Checks whether configured websites are reachable.
+\- Incident Management: Tracks open and resolved incidents.
 
-\- \*\*HTTP Status Tracking:\*\* Records HTTP response status codes.
+\- Severity Classification: Organizes incidents by severity.
 
-\- \*\*Response Time Measurement:\*\* Measures the time taken by monitored endpoints to respond.
+\- Monitoring Target Management: Supports adding, updating, and deleting monitoring targets.
 
-\- \*\*Automated Monitoring:\*\* Performs recurring checks through a scheduler.
+\- Dashboard Analytics: Displays monitoring statistics and incident information.
 
-\- \*\*Incident Detection:\*\* Identifies monitoring failures and creates incident records.
+\- SSRF Protection: Blocks private and reserved IP addresses and validates redirect destinations.
 
-\- \*\*Incident Management:\*\* Tracks open and resolved incidents.
-
-\- \*\*Severity Classification:\*\* Organizes incidents by severity.
-
-\- \*\*Monitoring Target Management:\*\* Supports adding, updating, and deleting monitoring targets.
-
-\- \*\*Dashboard Analytics:\*\* Displays monitoring statistics and incident information.
-
-\- \*\*SSRF Protection:\*\* Blocks private and reserved IP addresses and validates redirect destinations.
-
-\- \*\*Cloud Database Integration:\*\* Uses MySQL hosted on Amazon RDS.
-
-
-
-\---
-
-
-
-\## System Architecture
-
-
+\- Cloud Database Integration: Uses MySQL hosted on Amazon RDS.
 
 The application follows a three-layer architecture consisting of the presentation layer, application layer, and database layer.
 
-
-
-\### Architecture Diagram
-
-
-
-```mermaid
+```
 
 flowchart TB
 
@@ -120,12 +84,6 @@ flowchart TB
 
 ```
 
-
-
-\### Application Workflow
-
-
-
 1\. A user configures a website to monitor through the React dashboard.
 
 2\. The frontend sends requests to the FastAPI backend.
@@ -140,51 +98,29 @@ flowchart TB
 
 7\. The dashboard retrieves monitoring information and displays the latest status.
 
+Category	Technologies
 
+Programming Languages	Python, JavaScript, SQL
 
-\---
+Backend Framework	FastAPI
 
+Frontend Framework	React.js
 
+Frontend Tooling	Vite
 
-\## Technology Stack
+Database	MySQL
 
+ORM	SQLAlchemy
 
+Cloud Database	Amazon RDS
 
-| Category              | Technologies                  |
+HTTP Client	HTTPX
 
-| --------------------- | ----------------------------- |
+Cloud Infrastructure	AWS EC2, VPC, Security Groups
 
-| Programming Languages | Python, JavaScript, SQL       |
+Version Control	Git, GitHub
 
-| Backend Framework     | FastAPI                       |
-
-| Frontend Framework    | React.js                      |
-
-| Frontend Tooling      | Vite                          |
-
-| Database              | MySQL                         |
-
-| ORM                   | SQLAlchemy                    |
-
-| Cloud Database        | Amazon RDS                    |
-
-| HTTP Client           | HTTPX                         |
-
-| Cloud Infrastructure  | AWS EC2, VPC, Security Groups |
-
-| Version Control       | Git, GitHub                   |
-
-
-
-\---
-
-
-
-\## Project Structure
-
-
-
-```text
+```
 
 CloudPulse/
 
@@ -244,63 +180,31 @@ CloudPulse/
 
 ```
 
+Module	Responsibility
 
+Models	Defines database entities
 
-\---
+Routes	Handles API endpoints
 
+Schemas	Validates request and response data
 
+Services	Implements monitoring and incident logic
 
-\## Backend Modules
+Scheduler	Executes recurring monitoring checks
 
-
-
-| Module    | Responsibility                                 |
-
-| --------- | ---------------------------------------------- |
-
-| Models    | Defines database entities                      |
-
-| Routes    | Handles API endpoints                          |
-
-| Schemas   | Validates request and response data            |
-
-| Services  | Implements monitoring and incident logic       |
-
-| Scheduler | Executes recurring monitoring checks           |
-
-| Database  | Configures SQLAlchemy and database connections |
-
-
-
-\## Database Design
-
-
+Database	Configures SQLAlchemy and database connections
 
 CloudPulse uses MySQL to persist monitoring information.
 
+Table	Description
 
+monitor\_targets	Stores configured website monitoring targets
 
-\### Main Database Tables
+monitoring\_results	Stores monitoring check results and response information
 
+incidents	Stores detected incidents, severity, and resolution information
 
-
-| Table                | Description                                                     |
-
-| -------------------- | --------------------------------------------------------------- |
-
-| `monitor\_targets`    | Stores configured website monitoring targets                    |
-
-| `monitoring\_results` | Stores monitoring check results and response information        |
-
-| `incidents`          | Stores detected incidents, severity, and resolution information |
-
-
-
-\### Database Architecture
-
-
-
-```mermaid
+```
 
 flowchart LR
 
@@ -318,27 +222,11 @@ flowchart LR
 
 ```
 
-
-
-\---
-
-
-
-\## Security Implementation
-
-
-
 Security is an important part of the monitoring system because users can submit external URLs for monitoring.
 
 
 
 CloudPulse implements protections against Server-Side Request Forgery (SSRF).
-
-
-
-\### Security Measures
-
-
 
 \- URL validation before monitoring requests.
 
@@ -354,23 +242,7 @@ CloudPulse implements protections against Server-Side Request Forgery (SSRF).
 
 \- Separation of database credentials from application source code.
 
-
-
 These measures reduce the risk of the monitoring service being abused to access internal network resources.
-
-
-
-\---
-
-
-
-\## Installation and Setup
-
-
-
-\### Prerequisites
-
-
 
 \- Python 3.10 or later
 
@@ -380,13 +252,7 @@ These measures reduce the risk of the monitoring service being abused to access 
 
 \- Git
 
-
-
-\### 1. Clone the Repository
-
-
-
-```bash
+```
 
 git clone https://github.com/YOUR\_USERNAME/CloudPulse.git
 
@@ -394,13 +260,7 @@ cd CloudPulse
 
 ```
 
-
-
-\### 2. Backend Setup
-
-
-
-```powershell
+```
 
 cd backend
 
@@ -412,17 +272,9 @@ pip install -r requirements.txt
 
 ```
 
+Create a .env file inside the backend directory using .env.example as a template.
 
-
-\### 3. Configure Environment Variables
-
-
-
-Create a `.env` file inside the `backend` directory using `.env.example` as a template.
-
-
-
-```env
+```
 
 DB\_HOST=your\_database\_endpoint
 
@@ -436,45 +288,27 @@ DB\_PASSWORD=your\_database\_password
 
 ```
 
-
-
 Do not upload actual database credentials or AWS secrets to GitHub.
-
-
-
-\### 4. Initialize Database Tables
-
-
 
 From the backend directory:
 
-
-
-```powershell
+```
 
 python create\_tables.py
 
 ```
 
-
-
-\### 5. Run the Backend
-
-
-
-```powershell
+```
 
 uvicorn app.main:app --reload
 
 ```
 
-
-
 Backend:
 
 
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:8000
 
 
 
@@ -482,19 +316,11 @@ Interactive API documentation:
 
 
 
-`http://127.0.0.1:8000/docs`
-
-
-
-\### 6. Frontend Setup
-
-
+http://127.0.0.1:8000/docs
 
 Open another PowerShell terminal:
 
-
-
-```powershell
+```
 
 cd C:\\Users\\ADMIN\\CloudPulse\\frontend
 
@@ -504,23 +330,9 @@ npm run dev
 
 ```
 
-
-
 Open the local development URL displayed by Vite.
 
-
-
-\---
-
-
-
-\## Testing
-
-
-
 The backend includes tests for important application behavior, including:
-
-
 
 \- Database connectivity.
 
@@ -531,16 +343,6 @@ The backend includes tests for important application behavior, including:
 \- SSRF protection.
 
 \- Redirect security validation.
-
-
-
-\---
-
-
-
-\## Future Improvements
-
-
 
 \- User authentication and authorization.
 
@@ -556,33 +358,15 @@ The backend includes tests for important application behavior, including:
 
 \- Advanced monitoring visualizations.
 
-
-
-\---
-
-
-
-\## Project Status
-
-
-
-\*\*Active Development\*\*
+Active Development
 
 
 
 CloudPulse is a portfolio project demonstrating practical experience in backend engineering, cloud infrastructure, database integration, API development, and full-stack application development.
 
-
-
-\## Author
-
-
-
-\*\*Sajid Shaikh\*\*
+Sajid Shaikh
 
 
 
 \[GitHub Profile](https://github.com/SAJIDSHAIKH04)
-
-
 
